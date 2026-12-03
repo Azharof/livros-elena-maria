@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Livros de Elena Maria</title>
-<meta name="description" content="Livros infantis de fantasia de Elena Maria: O Mistério da Sala 39, Caos na Escola, Mino, o Motorista e O Presente das Estrelas.">
+<title>Vivida Literatura | Livros infantis de fantasia de Elena Maria</title>
+<meta name="description" content="Vivida Literatura: livros infantis de fantasia de Elena Maria. Assista aos trailers e escolha a sua próxima história.">
+<meta name="theme-color" content="#0d0a24">
+<meta property="og:type" content="website"><meta property="og:title" content="Vivida Literatura">
+<meta property="og:description" content="Livros infantis de fantasia de Elena Maria. Assista aos trailers e escolha a sua próxima história.">
+<meta property="og:image" content="https://azharof.github.io/livros-elena-maria/assets/img/sala39-digital.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0a24'/%3E%3Cpath d='M32 10l5.5 14.5L52 32l-14.5 7.5L32 54l-5.5-14.5L12 32l14.5-7.5z' fill='%23f0c15a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
@@ -83,6 +88,23 @@ section{position:relative}
 footer{padding:3rem 4vw;text-align:center;font-size:.9rem;opacity:.7}
 @media (max-width:640px){body{font-size:18px}.ctl{gap:8px;padding:8px}#snd span{display:none}#snd{padding:0 12px}#st-title{padding:0 8px;top:62px;font-size:1.2rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint:after{animation:none}.bgv{transition:none}}
+
+body{animation:fadein .9s ease both}@keyframes fadein{from{opacity:0}}
+#top{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;z-index:20;background:linear-gradient(rgba(13,10,36,.85),rgba(13,10,36,0));transition:transform .45s ease,opacity .45s}
+#top .brand{font-family:var(--display);color:var(--gold);text-decoration:none;font-size:1.05rem;letter-spacing:.04em;opacity:0;transition:opacity .4s}
+body.scrolled #top .brand{opacity:1}
+#top nav{display:flex;gap:26px}#top nav a{color:var(--parch);text-decoration:none;font-size:.98rem;letter-spacing:.06em;opacity:.8;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+#top nav a:hover{opacity:1;border-color:var(--gold)}
+body.in-stage #top{transform:translateY(-100%);opacity:0;pointer-events:none}
+.bk:before{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:10%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);z-index:-1}
+#shint{font-family:var(--display);font-size:1rem;letter-spacing:.08em;color:var(--gold);transition:opacity .25s}
+#steps{position:absolute;right:clamp(10px,2.2vw,32px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:8}
+#steps button{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid var(--gold);background:transparent;position:relative;transition:.3s}
+#steps button.on{background:var(--gold);box-shadow:0 0 12px rgba(240,193,90,.8)}
+#steps button:after{content:attr(data-l);position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.85rem;color:var(--parch);opacity:0;transition:.2s;pointer-events:none;text-shadow:0 1px 6px #000}
+#steps button:hover:after,#steps button:focus-visible:after{opacity:1}
+@media (max-width:640px){#phys{width:46vw}#dig{width:38vw}#top nav{gap:16px}#steps{display:none}}
+@media (prefers-reduced-motion:reduce){body{animation:none}}
 </style>
 </head>
 <body>
@@ -93,11 +115,12 @@ footer{padding:3rem 4vw;text-align:center;font-size:.9rem;opacity:.7}
   <video class="bgv" data-id="presente" src="assets/video/bg-presente.mp4" muted loop playsinline preload="auto"></video>
 </div>
 <div id="veil" aria-hidden="true"></div>
+<header id="top"><a class="brand" href="#hero">Vivida Literatura</a><nav aria-label="Seções"><a href="#hero">Trailers</a><a href="#shelf">Estante</a></nav></header>
 
 <main>
 <section id="hero">
-  <h1>Livros de Elena Maria</h1>
-  <p class="sub">Histórias de fantasia para crianças</p>
+  <h1>Vivida Literatura</h1>
+  <p class="sub">Histórias de fantasia para crianças, por Elena Maria</p>
   <div class="player"><div class="player-in">
     <video id="tv" muted playsinline preload="metadata" aria-label="Trailer dos livros"></video>
     <div class="ctl">
@@ -105,6 +128,7 @@ footer{padding:3rem 4vw;text-align:center;font-size:.9rem;opacity:.7}
       <button class="ib" id="pp" aria-label="Pausar ou tocar"><svg viewBox="0 0 24 24" id="ppi"></svg></button>
       <button class="ib" id="next" aria-label="Próximo trailer"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button>
       <div class="bar" id="bar" aria-label="Progresso do trailer"><i id="bari"></i></div>
+      <button class="ib" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
       <button id="snd" aria-label="Ativar ou desativar o som"><svg viewBox="0 0 24 24" id="sndi"></svg><span id="sndt">Ativar som</span></button>
     </div>
     <div class="now" id="now"></div>
@@ -130,12 +154,13 @@ footer{padding:3rem 4vw;text-align:center;font-size:.9rem;opacity:.7}
       <div id="spread"><img id="p1" alt="Página do livro"><img id="p2" alt="Página do livro"></div>
       <div id="final"><img id="phys" alt="Capa do livro físico"><img id="dig" alt="Capa do livro digital"></div>
     </div>
+    <div id="steps" role="group" aria-label="Etapas do livro"></div>
     <div id="buy"></div>
     <p id="cap"></p>
   </div>
 </section>
 </main>
-<footer>© Elena Maria · Mitologia na Escola</footer>
+<footer>© <span id="yr"></span> Vivida Literatura · Livros de Elena Maria</footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -184,6 +209,7 @@ tv.addEventListener('timeupdate',()=>{if(tv.duration)$('#bari').style.width=(tv.
 $('#bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(tv.duration)tv.currentTime=tv.duration*clamp((e.clientX-r.left)/r.width)};
 $('#pp').onclick=()=>{if(tv.paused){userPaused=false;tv.play().catch(()=>{})}else{userPaused=true;tv.pause()}};
 $('#prev').onclick=()=>loadTrailer(ti-1);$('#next').onclick=()=>loadTrailer(ti+1);
+$('#fs').onclick=()=>{const f=tv.requestFullscreen?tv.requestFullscreen.bind(tv):tv.webkitEnterFullscreen?tv.webkitEnterFullscreen.bind(tv):null;if(f)f()};
 $('#snd').onclick=()=>{tv.muted=!tv.muted;uiSnd()};
 $('#thumbs').onclick=e=>{const b=e.target.closest('.th');if(b){userPaused=false;loadTrailer(+b.dataset.i)}};
 new IntersectionObserver(([e])=>{
@@ -197,26 +223,29 @@ hint.textContent=HINT;let lastHover='mino';
 ORDER.forEach(([id,x,y])=>{
   const b=document.createElement('button');b.className='bk';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Abrir '+B[id].t);
   b.innerHTML=`<img src="assets/img/${id}-3d.webp" alt="Capa de ${B[id].t}">`;
-  const on=()=>{lastHover=id;hint.textContent=B[id].t;setBg(bgFor(id))},off=()=>{hint.textContent=HINT};
+  const on=()=>{warm(id);lastHover=id;hint.textContent=B[id].t;setBg(bgFor(id))},off=()=>{hint.textContent=HINT};
   b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off);
   b.onclick=()=>openBook(id);wrap.appendChild(b);
 });
-const bgFor=id=>id;
+const bgFor=id=>id,warmed={};
+function warm(id){if(warmed[id])return;warmed[id]=1;['digital.jpg','fisica.jpg','p1.jpg','p2.jpg'].forEach(f=>{new Image().src=`assets/img/${id}-${f}`})}
 new IntersectionObserver(([e])=>{if(e.isIntersecting){setBg(lastHover);rays(true)}else rays(false)},{threshold:.5}).observe($('#shelf'));
 
 /* ---------- raios de sol e poeira ---------- */
 const cv=$('#rays'),cx=cv.getContext('2d');let rOn=false,W=0,H=0,t0=performance.now();
-const dust=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,s:Math.random()*.00006+.00002,p:Math.random()*6.28}));
-function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=cv.width=r.width*d;H=cv.height=r.height*d;if(!rOn)draw(0)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:rnd(.6,2),s:rnd(.00002,.00007),p:rnd(0,6.28)}));
+const orbs=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:rnd(14,46),s:rnd(.00001,.00003),p:rnd(0,6.28),h:rnd(36,48)}));
+const stars=Array.from({length:12},()=>({x:rnd(.03,.97),y:rnd(.05,.95),r:rnd(5,11),p:rnd(0,6.28),f:rnd(.0007,.0016)}));
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=cv.width=r.width*d;H=cv.height=r.height*d;if(!rOn)draw(2000)}
 function draw(t){
-  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-  for(let i=0;i<5;i++){
-    const a=.1+.09*Math.sin(t*.0005+i*1.7),sw=Math.sin(t*.00018+i)*.03,x0=W*(.08+i*.2+sw),dx=W*.26,top=-20,bot=H*1.05;
-    const g=cx.createLinearGradient(x0,0,x0+dx*.7,bot);g.addColorStop(0,`rgba(255,226,150,${a*1.6})`);g.addColorStop(.6,`rgba(255,200,110,${a*.6})`);g.addColorStop(1,'rgba(255,190,90,0)');
-    cx.fillStyle=g;cx.beginPath();cx.moveTo(x0,top);cx.lineTo(x0+W*.05,top);cx.lineTo(x0+dx+W*.1,bot);cx.lineTo(x0+dx-W*.08,bot);cx.closePath();cx.fill();
-  }
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';const k=W/1200+.5;
+  for(const o of orbs){const y=((o.y-t*o.s)%1+1)%1,x=o.x+Math.sin(t*.00015+o.p)*.03,R=o.r*k,g=cx.createRadialGradient(x*W,y*H,0,x*W,y*H,R),a=.07+.05*Math.sin(t*.0006+o.p);
+    g.addColorStop(0,`hsla(${o.h},100%,75%,${a*1.6})`);g.addColorStop(1,`hsla(${o.h},100%,70%,0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x*W,y*H,R,0,6.28);cx.fill()}
   for(const p of dust){const y=((p.y-t*p.s)%1+1)%1,x=p.x+Math.sin(t*.0003+p.p)*.012,al=.25+.5*Math.abs(Math.sin(t*.0012+p.p));
-    cx.fillStyle=`rgba(255,235,180,${al})`;cx.beginPath();cx.arc(x*W,y*H,p.r*(W/1200+.5),0,6.28);cx.fill()}
+    cx.fillStyle=`rgba(255,235,180,${al})`;cx.beginPath();cx.arc(x*W,y*H,p.r*k,0,6.28);cx.fill()}
+  for(const s of stars){const a=Math.pow(Math.max(0,Math.sin(t*s.f+s.p)),3),R=s.r*k,x=s.x*W,y=s.y*H;if(a<.02)continue;
+    cx.fillStyle=`rgba(255,240,200,${a*.9})`;cx.beginPath();cx.moveTo(x,y-R);cx.quadraticCurveTo(x,y,x+R,y);cx.quadraticCurveTo(x,y,x,y+R);cx.quadraticCurveTo(x,y,x-R,y);cx.quadraticCurveTo(x,y,x,y-R);cx.fill()}
 }
 function rays(on){if(on&&!rOn&&!RM){rOn=true;(function loop(t){if(!rOn)return;draw(t-t0);requestAnimationFrame(loop)})(performance.now())}else if(!on)rOn=false;if(RM&&on)draw(2000)}
 new ResizeObserver(size).observe(cv);size();
@@ -225,6 +254,9 @@ new ResizeObserver(size).observe(cv);size();
 const sw=$('#sw'),el=id=>document.getElementById(id);
 let cur=null,pd=0,active=false,looping=false,lastCap='';
 const CAPS=[[0,'Role a tela para virar o livro'],[.12,'O livro se abre'],[.46,'Folheie as páginas'],[.66,'Em papel e em versão digital'],[.9,'']];
+const STEPS=[['Capa',0],['Páginas',.3],['Edições',.78],['Comprar',.97]];
+$('#steps').innerHTML=STEPS.map(([l],i)=>`<button data-i="${i}" data-l="${l}" aria-label="Ir para: ${l}"></button>`).join('');
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=STEPS[+b.dataset.i][1];scrollTo({top:sw.offsetTop+f*(sw.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'})};
 function openBook(id){
   cur=id;const b=B[id];
   el('b3d').src=`assets/img/${id}-3d.webp`;el('b3d').alt='Livro '+b.t;
@@ -251,15 +283,21 @@ function render(p){
   const by=ramp(p,.9,.97);o(el('buy'),by);el('buy').style.transform=`translateY(${(1-by)*24}px)`;el('buy').style.pointerEvents=by>.5?'auto':'none';
   el('st-title').style.opacity=1-ramp(p,.12,.2)*.55;
   let c='';for(const [k,tx] of CAPS)if(p>=k)c=tx;if(c!==lastCap){lastCap=c;el('cap').textContent=c}
-  sw.classList.toggle('end',p>.88);
+  sw.classList.toggle('end',p>.88);const si=p<.2?0:p<.66?1:p<.9?2:3;$$('#steps button').forEach((b,i)=>b.classList.toggle('on',i===si));
 }
 function frame(){
   if(!active){looping=false;return}
   const r=sw.getBoundingClientRect(),tgt=clamp(-r.top/Math.max(1,r.height-innerHeight));
   pd=RM?tgt:pd+(tgt-pd)*.14;render(pd);requestAnimationFrame(frame);
 }
-new IntersectionObserver(([e])=>{active=e.isIntersecting;if(active){setBg(cur);if(!looping){looping=true;requestAnimationFrame(frame)}}},{threshold:0}).observe(sw);
+new IntersectionObserver(([e])=>{active=e.isIntersecting;document.body.classList.toggle('in-stage',active);if(active){setBg(cur);if(!looping){looping=true;requestAnimationFrame(frame)}}},{threshold:0}).observe(sw);
 addEventListener('resize',()=>{if(!sw.hidden)render(pd)});
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>220),{passive:true});
+$('#yr').textContent=new Date().getFullYear();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){tv.pause();for(const k in bgv)bgv[k].pause()}
+  else{if(bgId&&bgv[bgId])bgv[bgId].play().catch(()=>{});const r=$('#hero').getBoundingClientRect();if(!userPaused&&r.bottom>innerHeight*.2&&r.top<innerHeight*.8)tv.play().catch(()=>{})}
+});
 </script>
 </body>
 </html>
