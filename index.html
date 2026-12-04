@@ -53,12 +53,12 @@ section{position:relative}
 @keyframes nudge{50%{transform:translateY(8px) rotate(45deg)}}
 #shelf{min-height:100vh;padding:12vh 3vw 10vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 #rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
-#shelfwrap{position:relative;width:min(1100px,94vw);aspect-ratio:1280/510;margin:2rem auto 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+#shelfwrap{position:relative;width:min(1100px,94vw);aspect-ratio:1280/510;margin:2rem auto 0}
 #shelfimg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bk{position:absolute;height:40%;padding:0;border:0;background:none;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .38s cubic-bezier(.2,.8,.2,1),z-index 0s .1s;z-index:1}
-.bk img{height:100%;width:auto;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));transition:filter .38s}
+.bk{position:absolute;height:45%;padding:0;border:0;background:none;transform:translate(-50%,-100%);transform-origin:50% 100%;transition:transform .38s cubic-bezier(.2,.8,.2,1),z-index 0s .1s;z-index:1}
+.bk img{height:100%;width:auto;display:block;border-radius:2px 5px 5px 2px;box-shadow:0 0 0 0 rgba(240,193,90,0);transition:box-shadow .3s}
 .bk:hover,.bk:focus-visible{transform:translate(-50%,-100%) translateY(-5%) scale(1.16);z-index:5;transition-delay:0s}
-.bk:hover img,.bk:focus-visible img{filter:drop-shadow(0 0 20px rgba(255,205,110,.85)) drop-shadow(0 10px 12px rgba(0,0,0,.6))}
+.bk:hover img,.bk:focus-visible img{box-shadow:0 0 0 2px var(--gold)}
 #shint{min-height:1.6em;margin-top:1.2rem;text-align:center;font-size:1.1rem}
 #sw{height:520vh;position:relative}
 #sw[hidden]{display:none}
@@ -67,9 +67,9 @@ section{position:relative}
 #back{position:absolute;top:clamp(10px,3vh,32px);left:clamp(10px,2vw,28px);height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--gold);background:rgba(13,10,36,.55);color:var(--gold);z-index:10}
 .book{position:relative;width:100%;height:76vh;perspective:1800px;display:grid;place-items:center;margin-top:4vh}
 .book>*{grid-area:1/1;pointer-events:none}
-#b3d{height:72vh;max-width:94vw;width:auto;object-fit:contain;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
-#cover{width:min(42.5vh,80vw);aspect-ratio:700/1120;transform-origin:0 50%;transform-style:preserve-3d;opacity:0;z-index:3}
-#cover .f,#cover .k{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 8px 8px 3px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.55)}
+#cover{width:min(46vh,80vw);aspect-ratio:700/1120;transform-origin:0 50%;transform-style:preserve-3d;opacity:1;z-index:3}
+#cover .f:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 6%,transparent 94%,rgba(255,255,255,.07))}
+#cover .f,#cover .k{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 8px 8px 3px;overflow:hidden;}
 #cover .f img{width:100%;height:100%;display:block;object-fit:cover}
 #cover .k{transform:rotateY(180deg);background:linear-gradient(90deg,#e9d6aa,#f6e7c6)}
 #spread{display:flex;width:min(94vw,2*min(46vw,64vh));opacity:0;z-index:2;box-shadow:0 24px 50px rgba(0,0,0,.6);border-radius:6px;overflow:hidden;position:relative;align-self:center;justify-self:center}
@@ -96,7 +96,6 @@ body.scrolled #top .brand{opacity:1}
 #top nav{display:flex;gap:26px}#top nav a{color:var(--parch);text-decoration:none;font-size:.98rem;letter-spacing:.06em;opacity:.8;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
 #top nav a:hover{opacity:1;border-color:var(--gold)}
 body.in-stage #top{transform:translateY(-100%);opacity:0;pointer-events:none}
-.bk:before{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:10%;background:radial-gradient(ellipse at center,rgba(0,0,0,.6),transparent 70%);z-index:-1}
 #shint{font-family:var(--display);font-size:1rem;letter-spacing:.08em;color:var(--gold);transition:opacity .25s}
 #steps{position:absolute;right:clamp(10px,2.2vw,32px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;z-index:8}
 #steps button{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid var(--gold);background:transparent;position:relative;transition:.3s}
@@ -149,7 +148,6 @@ body.in-stage #top{transform:translateY(-100%);opacity:0;pointer-events:none}
     <button id="back">Voltar à estante</button>
     <h2 id="st-title"></h2>
     <div class="book" id="book">
-      <img id="b3d" alt="">
       <div id="cover"><div class="f"><img id="cdig" alt=""></div><div class="k"></div></div>
       <div id="spread"><img id="p1" alt="Página do livro"><img id="p2" alt="Página do livro"></div>
       <div id="final"><img id="phys" alt="Capa do livro físico"><img id="dig" alt="Capa do livro digital"></div>
@@ -175,7 +173,7 @@ const B={
   presente:{t:'O Presente das Estrelas',d:AMZ,p:null} /* quando o físico sair, coloque o link em p */
 };
 const TR=['sala39','caos','mino','presente'];            /* ordem dos trailers */
-const ORDER=[['presente',17,68.3],['mino',35,73.4],['caos',53,77.5],['sala39',71,81.6]]; /* estante: id, x%, y% */
+const ORDER=[['presente',16,68.3],['mino',34,73.4],['caos',52,77.5],['sala39',70,81.6]]; /* estante: id, x%, y% */
 
 /* ---------- fundos em vídeo ---------- */
 const bgv={};$$('.bgv').forEach(v=>bgv[v.dataset.id]=v);
@@ -222,7 +220,7 @@ const wrap=$('#shelfwrap'),hint=$('#shint'),HINT=TOUCH?'Toque em um livro para a
 hint.textContent=HINT;let lastHover='mino';
 ORDER.forEach(([id,x,y])=>{
   const b=document.createElement('button');b.className='bk';b.style.left=x+'%';b.style.top=y+'%';b.setAttribute('aria-label','Abrir '+B[id].t);
-  b.innerHTML=`<img src="assets/img/${id}-3d.webp" alt="Capa de ${B[id].t}">`;
+  b.innerHTML=`<img src="assets/img/${id}-digital.jpg" alt="Capa de ${B[id].t}">`;
   const on=()=>{warm(id);lastHover=id;hint.textContent=B[id].t;setBg(bgFor(id))},off=()=>{hint.textContent=HINT};
   b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('mouseleave',off);b.addEventListener('blur',off);
   b.onclick=()=>openBook(id);wrap.appendChild(b);
@@ -259,7 +257,6 @@ $('#steps').innerHTML=STEPS.map(([l],i)=>`<button data-i="${i}" data-l="${l}" ar
 $('#steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=STEPS[+b.dataset.i][1];scrollTo({top:sw.offsetTop+f*(sw.offsetHeight-innerHeight),behavior:RM?'auto':'smooth'})};
 function openBook(id){
   cur=id;const b=B[id];
-  el('b3d').src=`assets/img/${id}-3d.webp`;el('b3d').alt='Livro '+b.t;
   el('cdig').src=`assets/img/${id}-digital.jpg`;el('cdig').alt='Capa de '+b.t;
   el('p1').src=`assets/img/${id}-p1.jpg`;el('p2').src=`assets/img/${id}-p2.jpg`;
   el('phys').src=`assets/img/${id}-fisica.jpg`;el('dig').src=`assets/img/${id}-digital.jpg`;
@@ -272,9 +269,8 @@ function openBook(id){
 $('#back').onclick=()=>$('#shelf').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
 function render(p){
   const o=(n,v)=>n.style.opacity=v;
-  const b3=el('b3d'),cv_=el('cover')||$('#cover'),sp=el('spread'),fi=el('final'),ph=el('phys'),dg=el('dig');
-  o(b3,1-ramp(p,.1,.18));b3.style.transform=`rotateY(${lerp(34,0,ease(ramp(p,0,.14)))}deg) scale(${lerp(1,.95,ramp(p,.08,.18))})`;
-  o(cv_,ramp(p,.09,.17)*(1-ramp(p,.4,.46)));cv_.style.transform=`rotateY(${-125*ease(ramp(p,.2,.42))}deg)`;
+  const cv_=el('cover'),sp=el('spread'),fi=el('final'),ph=el('phys'),dg=el('dig');
+  o(cv_,1-ramp(p,.4,.46));cv_.style.transform=`rotateY(${lerp(30,0,ease(ramp(p,0,.14)))-125*ease(ramp(p,.2,.42))}deg)`;
   const so=ramp(p,.3,.4)*(1-ramp(p,.62,.7));o(sp,so);sp.style.transform=`scale(${lerp(.9,1,ease(ramp(p,.3,.46)))}) translateY(${lerp(0,-10,ramp(p,.46,.66))}px)`;
   const e=ease(ramp(p,.74,.9)),wp=ph.offsetWidth,wd=dg.offsetWidth,g=parseFloat(getComputedStyle(fi).columnGap)||24,T=wp+g+wd;
   o(ph,ramp(p,.64,.72));o(dg,ramp(p,.74,.78));
